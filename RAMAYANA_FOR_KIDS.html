@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🌸 Ramayana For Kids — In Simple Words 🌸</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Nunito:wght@400;600;700;800&family=Yatra+One&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --saffron: #FF6B00;
+    --gold: #FFD700;
+    --deep-gold: #C8960C;
+    --lotus-pink: #FF85A1;
+    --sky-blue: #87CEEB;
+    --deep-blue: #1A3A6B;
+    --forest-green: #2D6A4F;
+    --cream: #FFF8E7;
+    --warm-white: #FFFDF5;
+    --ruby: #C0392B;
+    --purple: #6C3483;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Nunito', sans-serif; background: var(--cream); overflow-x: hidden; }
+
+  nav {
+    background: linear-gradient(135deg, #8B1A1A 0%, #C0392B 40%, #FF6B00 100%);
+    padding: 0 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 4px 20px rgba(139,26,26,0.5);
+    flex-wrap: wrap;
+    gap: 10px;
+    min-height: 64px;
+  }
+  .nav-logo { font-family: 'Yatra One', cursive; color: var(--gold); font-size: clamp(16px,3vw,22px); text-shadow: 0 2px 8px rgba(0,0,0,0.3); letter-spacing: 1px; }
+  .nav-links { display: flex; gap: 6px; flex-wrap: wrap; padding: 8px 0; }
+  .nav-links button {
+    background: rgba(255,215,0,0.15);
+    border: 2px solid rgba(255,215,0,0.4);
+    color: var(--gold);
+    padding: 7px 14px;
+    border-radius: 25px;
+    cursor: pointer;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    transition: all 0.3s;
+  }
+  .nav-links button:hover, .nav-links button.active {
+    background: var(--gold); color: #8B1A1A;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(255,215,0,0.4);
+  }
+
+  .page { display: none; }
+  .page.active { display: block; }
+
+  /* HERO */
+  .hero {
+    background: linear-gradient(180deg, #0D1B4B 0%, #1A3A6B 30%, #8B1A1A 70%, #FF6B00 100%);
+    min-height: 92vh;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    text-align: center; padding: 40px 20px;
+    position: relative; overflow: hidden;
+  }
+  .stars-bg { position: absolute; top:0;left:0;right:0;bottom:0; pointer-events:none; }
+  .star { position: absolute; background: white; border-radius: 50%; animation: twinkle 2s infinite alternate; }
+  @keyframes twinkle { 0%{opacity:0.3;transform:scale(1)} 100%{opacity:1;transform:scale(1.3)} }
+  .diya { position:absolute; font-size:28px; animation:float 4s ease-in-out infinite; opacity:0.7; }
+  @keyframes float { 0%,100%{transform:translateY(0) rotate(-5deg)} 50%{transform:translateY(-20px) rotate(5deg)} }
+  .om-symbol { font-size:clamp(50px,10vw,90px); color:var(--gold); animation:glow 2s ease-in-out infinite alternate; text-shadow:0 0 20px var(--gold),0 0 40px #FF6B00; margin-bottom:10px; }
+  @keyframes glow { 0%{text-shadow:0 0 20px var(--gold),0 0 40px #FF6B00} 100%{text-shadow:0 0 40px var(--gold),0 0 80px #FF6B00,0 0 120px #FFD700} }
+  .hero-title { font-family:'Cinzel Decorative',cursive; font-size:clamp(26px,6vw,64px); color:var(--gold); text-shadow:3px 3px 0 #8B1A1A,0 0 30px rgba(255,215,0,0.5); line-height:1.2; margin-bottom:10px; animation:slideDown 1s ease-out; }
+  .hero-subtitle { font-family:'Yatra One',cursive; font-size:clamp(14px,3vw,26px); color:#FFE4B5; margin-bottom:20px; animation:slideDown 1.2s ease-out; }
+  .hero-desc { font-size:clamp(13px,2vw,17px); color:#FFD9A0; max-width:600px; line-height:1.7; margin-bottom:35px; animation:slideDown 1.4s ease-out; }
+  @keyframes slideDown { from{opacity:0;transform:translateY(-30px)} to{opacity:1;transform:translateY(0)} }
+  .hero-cards { display:flex; gap:16px; flex-wrap:wrap; justify-content:center; }
+  .hero-card {
+    background:rgba(255,255,255,0.12); backdrop-filter:blur(10px);
+    border:2px solid rgba(255,215,0,0.4); border-radius:20px;
+    padding:20px 24px; cursor:pointer; transition:all 0.3s; text-align:center;
+    width:clamp(130px,28vw,160px); animation:fadeUp 1.5s ease-out;
+  }
+  .hero-card:hover { background:rgba(255,215,0,0.25); transform:translateY(-8px) scale(1.05); box-shadow:0 15px 40px rgba(255,215,0,0.3); border-color:var(--gold); }
+  .hero-card .card-icon { font-size:clamp(28px,6vw,40px); margin-bottom:8px; }
+  .hero-card .card-label { font-weight:800; font-size:clamp(11px,2vw,14px); color:var(--gold); }
+  @keyframes fadeUp { from{opacity:0;transform:translateY(30px)} to{opacity:1;transform:translateY(0)} }
+
+  /* SECTION HEADER */
+  .section-header { text-align:center; padding:40px 20px 20px; background:linear-gradient(135deg,#8B1A1A,#C0392B); }
+  .section-title { font-family:'Cinzel Decorative',cursive; font-size:clamp(20px,4vw,36px); color:var(--gold); text-shadow:2px 2px 0 #5a0a0a; }
+  .section-subtitle { color:#FFD9A0; font-size:clamp(13px,2vw,16px); margin-top:8px; font-weight:600; }
+
+  /* RAMAYANA */
+  .story-container { background:var(--cream); padding:30px 20px; }
+  .chapters-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(280px,100%),1fr)); gap:20px; max-width:1100px; margin:0 auto; }
+  .chapter-card { border-radius:20px; overflow:hidden; box-shadow:0 8px 30px rgba(139,26,26,0.15); cursor:pointer; transition:all 0.3s; background:white; border:3px solid transparent; }
+  .chapter-card:hover { transform:translateY(-6px); box-shadow:0 20px 50px rgba(139,26,26,0.25); border-color:var(--saffron); }
+  .chapter-banner { height:100px; display:flex; align-items:center; justify-content:center; font-size:50px; }
+  .chapter-body { padding:18px; }
+  .chapter-num { font-size:11px; font-weight:800; text-transform:uppercase; letter-spacing:2px; color:var(--saffron); margin-bottom:4px; }
+  .chapter-title { font-family:'Yatra One',cursive; font-size:20px; color:var(--deep-blue); margin-bottom:8px; }
+  .chapter-desc { font-size:13px; color:#555; line-height:1.6; }
+
+  /* MODAL */
+  .modal-overlay { display:none; position:fixed; inset:0; background:rgba(0,0,0,0.8); z-index:2000; align-items:center; justify-content:center; padding:20px; }
+  .modal-overlay.open { display:flex; }
+  .modal-box { background:var(--cream); border-radius:25px; max-width:680px; width:100%; max-height:85vh; overflow-y:auto; border:4px solid var(--gold); box-shadow:0 0 60px rgba(255,215,0,0.3); animation:popIn 0.3s ease-out; }
+  @keyframes popIn { from{transform:scale(0.7);opacity:0} to{transform:scale(1);opacity:1} }
+  .modal-header { background:linear-gradient(135deg,#8B1A1A,#FF6B00); padding:25px; border-radius:20px 20px 0 0; text-align:center; }
+  .modal-header h2 { font-family:'Cinzel Decorative',cursive; color:var(--gold); font-size:clamp(16px,3vw,22px); }
+  .modal-body { padding:25px; }
+  .modal-body p { font-size:15px; color:#444; line-height:1.8; margin-bottom:14px; }
+  .modal-body .story-emoji { font-size:40px; text-align:center; margin:15px 0; display:block; }
+  .modal-close { background:linear-gradient(135deg,#8B1A1A,#FF6B00); color:white; border:none; padding:12px 30px; border-radius:30px; font-size:15px; font-weight:800; cursor:pointer; margin:10px auto 0; display:block; transition:transform 0.2s; }
+  .modal-close:hover { transform:scale(1.05); }
+
+  /* CHARACTERS */
+  .characters-container { padding:30px 20px; background:var(--warm-white); }
+  .characters-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(200px,100%),1fr)); gap:20px; max-width:1100px; margin:0 auto; }
+  .char-card { background:white; border-radius:24px; padding:24px 16px; text-align:center; box-shadow:0 6px 25px rgba(0,0,0,0.1); cursor:pointer; transition:all 0.3s; border:3px solid transparent; }
+  .char-card:hover { transform:translateY(-8px) scale(1.02); border-color:var(--saffron); box-shadow:0 20px 50px rgba(255,107,0,0.2); }
+  .char-emoji { font-size:clamp(50px,10vw,70px); margin-bottom:12px; display:flex; align-items:center; justify-content:center; min-height:70px; }
+  .char-name { font-family:'Yatra One',cursive; font-size:clamp(17px,3vw,22px); color:var(--deep-blue); margin-bottom:6px; }
+  .char-role { font-size:12px; font-weight:700; color:var(--saffron); text-transform:uppercase; letter-spacing:1px; margin-bottom:10px; }
+  .char-desc { font-size:13px; color:#666; line-height:1.5; }
+
+  /* MANDIR */
+  .mandir-container { padding:30px 20px; background:var(--cream); }
+  .mandir-hero { background:linear-gradient(135deg,#FF6B00,#C0392B); border-radius:24px; padding:clamp(25px,5vw,40px); text-align:center; margin-bottom:30px; max-width:900px; margin-left:auto; margin-right:auto; }
+  .mandir-icon { font-size:clamp(60px,12vw,90px); margin-bottom:15px; }
+  .mandir-hero h2 { font-family:'Cinzel Decorative',cursive; color:var(--gold); font-size:clamp(18px,4vw,30px); margin-bottom:12px; }
+  .mandir-hero p { color:#FFE4B5; font-size:clamp(13px,2vw,16px); line-height:1.7; }
+  .timeline { max-width:780px; margin:0 auto 30px; position:relative; padding:10px 0; }
+  .timeline::before { content:''; position:absolute; left:50%; transform:translateX(-50%); top:0;bottom:0; width:4px; background:linear-gradient(180deg,var(--saffron),var(--gold)); border-radius:2px; }
+  .tl-item { display:flex; align-items:flex-start; margin-bottom:25px; position:relative; }
+  .tl-item:nth-child(odd) { flex-direction:row; }
+  .tl-item:nth-child(even) { flex-direction:row-reverse; }
+  .tl-content { background:white; border-radius:16px; padding:16px 18px; width:calc(50% - 30px); box-shadow:0 5px 20px rgba(0,0,0,0.1); border-left:4px solid var(--saffron); }
+  .tl-item:nth-child(even) .tl-content { border-left:none; border-right:4px solid var(--gold); }
+  .tl-dot { position:absolute; left:50%; transform:translateX(-50%); width:44px; height:44px; background:linear-gradient(135deg,var(--saffron),var(--gold)); border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:20px; z-index:2; box-shadow:0 4px 12px rgba(255,107,0,0.4); flex-shrink:0; }
+  .tl-year { font-size:12px; font-weight:800; color:var(--saffron); text-transform:uppercase; letter-spacing:1px; margin-bottom:4px; }
+  .tl-title { font-family:'Yatra One',cursive; font-size:16px; color:var(--deep-blue); margin-bottom:6px; }
+  .tl-desc { font-size:13px; color:#555; line-height:1.5; }
+  @media(max-width:600px){
+    .timeline::before{left:22px}
+    .tl-item,.tl-item:nth-child(even){flex-direction:row}
+    .tl-content,.tl-item:nth-child(even) .tl-content{width:calc(100% - 60px);margin-left:60px;border-left:4px solid var(--saffron);border-right:none}
+    .tl-dot{left:22px}
+  }
+
+  /* FACTS */
+  .facts-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(240px,100%),1fr)); gap:16px; max-width:1000px; margin:0 auto; }
+  .fact-card { background:rgba(255,255,255,0.08); border:2px solid rgba(255,215,0,0.3); border-radius:18px; padding:20px; color:white; transition:all 0.3s; }
+  .fact-card:hover { background:rgba(255,215,0,0.15); border-color:var(--gold); transform:translateY(-4px); }
+  .fact-icon { font-size:32px; margin-bottom:10px; }
+  .fact-title { font-family:'Yatra One',cursive; font-size:17px; color:var(--gold); margin-bottom:8px; }
+  .fact-text { font-size:13px; color:#ddd; line-height:1.6; }
+
+  /* LINKS */
+  .links-container { padding:30px 20px; background:var(--warm-white); }
+  .links-intro { text-align:center; max-width:600px; margin:0 auto 30px; font-size:15px; color:#555; line-height:1.7; }
+  .links-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr)); gap:16px; max-width:1000px; margin:0 auto; }
+  .link-card { background:white; border-radius:18px; padding:22px; box-shadow:0 5px 20px rgba(0,0,0,0.08); border:3px solid transparent; transition:all 0.3s; }
+  .link-card:hover { border-color:var(--saffron); transform:translateY(-5px); box-shadow:0 15px 40px rgba(255,107,0,0.15); }
+  .link-icon { font-size:36px; margin-bottom:12px; }
+  .link-title { font-family:'Yatra One',cursive; font-size:18px; color:var(--deep-blue); margin-bottom:6px; }
+  .link-desc { font-size:13px; color:#666; line-height:1.5; margin-bottom:14px; }
+  .link-btn { display:inline-block; background:linear-gradient(135deg,#8B1A1A,#FF6B00); color:white; padding:8px 18px; border-radius:20px; font-size:13px; font-weight:800; text-decoration:none; transition:transform 0.2s; }
+  .link-btn:hover { transform:scale(1.05); }
+
+  /* QUIZ */
+  .quiz-container { padding:30px 20px; background:linear-gradient(135deg,#2D6A4F,#1A3A6B); min-height:60vh; }
+  .quiz-box { max-width:620px; margin:0 auto; background:white; border-radius:24px; padding:30px; box-shadow:0 20px 60px rgba(0,0,0,0.3); }
+  .quiz-progress { font-size:13px; color:#888; margin-bottom:10px; font-weight:700; }
+  .quiz-progress-bar { background:#eee; border-radius:10px; height:8px; margin-bottom:20px; }
+  .quiz-progress-fill { background:linear-gradient(90deg,var(--saffron),var(--gold)); height:8px; border-radius:10px; transition:width 0.5s; }
+  .quiz-question { font-family:'Yatra One',cursive; font-size:clamp(16px,3vw,22px); color:var(--deep-blue); margin-bottom:20px; line-height:1.4; }
+  .quiz-emoji { font-size:40px; text-align:center; margin-bottom:15px; display:block; }
+  .quiz-options { display:flex; flex-direction:column; gap:12px; }
+  .quiz-opt { background:var(--cream); border:3px solid #eee; border-radius:14px; padding:14px 18px; cursor:pointer; font-size:15px; font-weight:700; color:#444; transition:all 0.2s; text-align:left; }
+  .quiz-opt:hover { border-color:var(--saffron); background:#FFF3E0; color:var(--saffron); }
+  .quiz-opt.correct { border-color:#27AE60; background:#EAFAF1; color:#27AE60; }
+  .quiz-opt.wrong { border-color:#E74C3C; background:#FDEDEC; color:#E74C3C; }
+  .quiz-feedback { display:none; padding:16px; border-radius:14px; margin-top:15px; font-weight:700; font-size:15px; text-align:center; }
+  .quiz-feedback.show { display:block; }
+  .quiz-feedback.correct-fb { background:#EAFAF1; color:#27AE60; border:2px solid #27AE60; }
+  .quiz-feedback.wrong-fb { background:#FDEDEC; color:#E74C3C; border:2px solid #E74C3C; }
+  .quiz-next { display:none; background:linear-gradient(135deg,#8B1A1A,#FF6B00); color:white; border:none; padding:13px 30px; border-radius:25px; font-size:15px; font-weight:800; cursor:pointer; margin-top:16px; width:100%; transition:transform 0.2s; }
+  .quiz-next.show { display:block; }
+  .quiz-next:hover { transform:scale(1.02); }
+  .quiz-score-box { display:none; text-align:center; padding:20px; }
+  .quiz-score-box h2 { font-family:'Cinzel Decorative',cursive; font-size:clamp(20px,5vw,30px); color:var(--deep-blue); margin-bottom:10px; }
+  .quiz-score-big { font-size:clamp(50px,12vw,80px); font-weight:900; color:var(--saffron); }
+  .quiz-msg { font-size:17px; color:#555; margin:10px 0 20px; line-height:1.6; }
+  .quiz-restart { background:linear-gradient(135deg,#8B1A1A,#FF6B00); color:white; border:none; padding:14px 32px; border-radius:25px; font-size:16px; font-weight:800; cursor:pointer; transition:transform 0.2s; }
+  .quiz-restart:hover { transform:scale(1.05); }
+
+  footer { background:#1a0a0a; color:#888; text-align:center; padding:20px; font-size:13px; }
+  footer span { color:var(--gold); }
+  ::-webkit-scrollbar { width:8px; }
+  ::-webkit-scrollbar-track { background:var(--cream); }
+  ::-webkit-scrollbar-thumb { background:var(--saffron); border-radius:4px; }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">📖 Ramayana For Kids</div>
+  <div class="nav-links">
+    <button class="active" onclick="showPage('home',this)">🏠 Home</button>
+    <button onclick="showPage('ramayana',this)">📖 Ramayana</button>
+    <button onclick="showPage('characters',this)">👥 Characters</button>
+    <button onclick="showPage('mandir',this)">🛕 Ram Mandir</button>
+    <button onclick="showPage('facts',this)">✨ Fun Facts</button>
+    <button onclick="showPage('quiz',this)">🎯 Quiz</button>
+    <button onclick="showPage('links',this)">🔗 Learn More</button>
+  </div>
+</nav>
+
+<!-- HOME -->
+<div id="home" class="page active">
+  <div class="hero">
+    <div class="stars-bg" id="stars"></div>
+    <span class="diya" style="top:10%;left:8%;animation-delay:0s">🪔</span>
+    <span class="diya" style="top:15%;right:10%;animation-delay:1s">🪔</span>
+    <span class="diya" style="bottom:25%;left:5%;animation-delay:2s">🌸</span>
+    <span class="diya" style="bottom:20%;right:6%;animation-delay:0.5s">🌸</span>
+    <div class="om-symbol">ॐ</div>
+    <h1 class="hero-title">Ramayana For Kids</h1>
+    <p class="hero-subtitle">🌟 In Simple Words — Jai Shree Ram! 🌟</p>
+    <p class="hero-desc">Welcome, young friend! 🙏 Learn the beautiful story of Lord Ram in simple, easy words! Discover the greatest hero, the perfect son, and the kindest king. Journey through the Ramayana, meet amazing characters, and learn about the glorious Ram Mandir!</p>
+    <div class="hero-cards">
+      <div class="hero-card" onclick="navTo('ramayana',1)"><div class="card-icon">📖</div><div class="card-label">Full Ramayana Story</div></div>
+      <div class="hero-card" onclick="navTo('characters',2)"><div class="card-icon">👥</div><div class="card-label">Meet the Characters</div></div>
+      <div class="hero-card" onclick="navTo('mandir',3)"><div class="card-icon">🛕</div><div class="card-label">Ram Mandir History</div></div>
+      <div class="hero-card" onclick="navTo('quiz',5)"><div class="card-icon">🎯</div><div class="card-label">Take a Fun Quiz!</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- RAMAYANA -->
+<div id="ramayana" class="page">
+  <div class="section-header"><h2 class="section-title">📖 The Ramayana Story</h2><p class="section-subtitle">Click on any chapter to read the full story!</p></div>
+  <div class="story-container"><div class="chapters-grid" id="chaptersGrid"></div></div>
+</div>
+
+<!-- CHARACTERS -->
+<div id="characters" class="page">
+  <div class="section-header"><h2 class="section-title">👥 Characters of Ramayana</h2><p class="section-subtitle">Click on each character to learn about them!</p></div>
+  <div class="characters-container"><div class="characters-grid" id="charsGrid"></div></div>
+</div>
+
+<!-- MANDIR -->
+<div id="mandir" class="page">
+  <div class="section-header"><h2 class="section-title">🛕 Ram Mandir — Ayodhya</h2><p class="section-subtitle">The Most Sacred Temple of Lord Ram</p></div>
+  <div class="mandir-container">
+    <div class="mandir-hero">
+      <div class="mandir-icon">🛕</div>
+      <h2>Shree Ram Janmabhoomi Mandir</h2>
+      <p>The Ram Mandir in Ayodhya, Uttar Pradesh is one of the most sacred places in India. It is built at the exact birthplace of Lord Ram (Shree Ram Janmabhoomi). On January 22, 2024, Prime Minister Narendra Modi performed the Pran Pratishtha (consecration) of the temple — a historic and joyful day for all Hindus! 🎉🪔</p>
+    </div>
+    <div class="timeline" id="mandirTimeline"></div>
+    <div style="max-width:780px;margin:0 auto;background:white;border-radius:20px;padding:25px;box-shadow:0 8px 30px rgba(0,0,0,0.1);">
+      <h3 style="font-family:'Yatra One',cursive;color:var(--deep-blue);font-size:20px;margin-bottom:15px;">🏛️ About the Temple</h3>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(200px,100%),1fr));gap:15px;">
+        <div style="background:var(--cream);border-radius:14px;padding:16px;text-align:center"><div style="font-size:28px">📍</div><div style="font-weight:800;color:var(--saffron);margin:5px 0">Location</div><div style="font-size:13px;color:#555">Ayodhya, Uttar Pradesh, India</div></div>
+        <div style="background:var(--cream);border-radius:14px;padding:16px;text-align:center"><div style="font-size:28px">🗿</div><div style="font-weight:800;color:var(--saffron);margin:5px 0">Architecture</div><div style="font-size:13px;color:#555">Nagara style, pink Rajasthani sandstone</div></div>
+        <div style="background:var(--cream);border-radius:14px;padding:16px;text-align:center"><div style="font-size:28px">📐</div><div style="font-weight:800;color:var(--saffron);margin:5px 0">Size</div><div style="font-size:13px;color:#555">2.7 acres, 161 ft tall, 380 ft long</div></div>
+        <div style="background:var(--cream);border-radius:14px;padding:16px;text-align:center"><div style="font-size:28px">👷</div><div style="font-weight:800;color:var(--saffron);margin:5px 0">Architect</div><div style="font-size:13px;color:#555">Chandrakant Sompura from Ahmedabad</div></div>
+        <div style="background:var(--cream);border-radius:14px;padding:16px;text-align:center"><div style="font-size:28px">📅</div><div style="font-weight:800;color:var(--saffron);margin:5px 0">Inauguration</div><div style="font-size:13px;color:#555">January 22, 2024</div></div>
+        <div style="background:var(--cream);border-radius:14px;padding:16px;text-align:center"><div style="font-size:28px">💎</div><div style="font-weight:800;color:var(--saffron);margin:5px 0">Special Feature</div><div style="font-size:13px;color:#555">No iron used! 84 pillars with beautiful carvings</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FACTS -->
+<div id="facts" class="page">
+  <div class="section-header" style="background:linear-gradient(135deg,#0D1B4B,#1A3A6B)">
+    <h2 class="section-title">✨ Amazing Facts about Lord Ram</h2>
+    <p class="section-subtitle" style="color:#87CEEB">Did you know these cool things? 🌟</p>
+  </div>
+  <div style="background:linear-gradient(135deg,#0D1B4B,#1A3A6B);padding:30px 20px">
+    <div class="facts-grid" id="factsGrid"></div>
+  </div>
+</div>
+
+<!-- QUIZ -->
+<div id="quiz" class="page">
+  <div class="section-header"><h2 class="section-title">🎯 Ramayana Quiz</h2><p class="section-subtitle">Test your knowledge — how much do you know?</p></div>
+  <div class="quiz-container">
+    <div class="quiz-box">
+      <div id="quizContent"></div>
+      <div id="quizScoreBox" class="quiz-score-box"></div>
+    </div>
+  </div>
+</div>
+
+<!-- LINKS -->
+<div id="links" class="page">
+  <div class="section-header"><h2 class="section-title">🔗 Learn More About Lord Ram</h2><p class="section-subtitle">Safe &amp; trusted links for kids and families</p></div>
+  <div class="links-container">
+    <p class="links-intro">Want to learn even more about Lord Ram and the Ramayana? Here are some safe and trusted websites where you can explore, watch videos, and read more! Always browse with a parent or teacher. 🙏</p>
+    <div class="links-grid" id="linksGrid"></div>
+  </div>
+</div>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modal">
+  <div class="modal-box">
+    <div class="modal-header"><h2 id="modalTitle"></h2></div>
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+</div>
+
+<footer>
+  <p>🙏 Made with love for young devotees of <span>Lord Ram</span> 🙏</p>
+  <p style="margin-top:6px">Jai Shree Ram 🚩 | <span>KIDS ONLY</span> | <span>Nagpur, Maharashtra</span></p>
+  <p style="margin-top:4px;font-size:12px;color:#666;">© 2026 <span>Anukul A Chorgahde</span> | All Rights Reserved</p>
+</footer>
+
+<script>
+const chapters = [
+  { num:"Chapter 1", title:"The Birth of Ram", emoji:"👶", color:"linear-gradient(135deg,#FF9A9E,#FAD0C4)",
+    story:`<span class="story-emoji">👶🌟</span><p>Long ago in the beautiful city of <strong>Ayodhya</strong>, King <strong>Dasharatha</strong> had three queens but no children and was very sad.</p><p>He performed a great <strong>Putrakameshti Yagna</strong> (holy fire ceremony). A divine being gave him golden kheer (sweet rice). His queens drank it and soon all three became pregnant!</p><p>On a beautiful spring day, <strong>Lord Ram was born to Queen Kaushalya</strong> — glowing like a thousand suns! 🌞 Bharat was born to Kaikeyi, and twin brothers <strong>Lakshman and Shatrughna</strong> were born to Sumitra. All of Ayodhya celebrated with joy, music, and flowers! 🌸🎉</p>` },
+  { num:"Chapter 2", title:"Ram's Childhood & Education", emoji:"📚", color:"linear-gradient(135deg,#A8EDEA,#FED6E3)",
+    story:`<span class="story-emoji">📚🏹</span><p>Young Ram grew up to be the most wonderful boy in Ayodhya! He was kind, obedient, brave, and always spoke the truth. He loved all people equally — rich or poor.</p><p>Ram and his brothers studied at the <strong>Ashram of Sage Vasishtha</strong>. They learned Vedas, archery, and Dharma (righteousness).</p><p>One day, the great sage <strong>Vishwamitra</strong> came and asked for young Ram to protect his yagna from demons. Ram bravely agreed and <strong>defeated many demons</strong>! This showed the world what a great hero Ram truly was! 🌟</p>` },
+  { num:"Chapter 3", title:"Sita Swayamvar — Ram Wins Sita!", emoji:"💍", color:"linear-gradient(135deg,#F9F586,#F9D423)",
+    story:`<span class="story-emoji">💍🎯</span><p>Sage Vishwamitra took Ram to the kingdom of <strong>Mithila</strong>, where King Janaka was holding a <strong>Swayamvar</strong> for princess <strong>Sita</strong>! The condition: lift and string Lord Shiva's giant bow!</p><p>Thousands of kings couldn't even lift it! When Ram's turn came, he <strong>walked up calmly, lifted it with ease, and BROKE it!</strong> 💥 The sound was like thunder! Everyone was amazed!</p><p>Sita joyfully placed the <strong>flower garland around Ram's neck</strong>. They were married in a beautiful ceremony. It was the most joyful day Mithila had ever seen! 🎊🌸</p>` },
+  { num:"Chapter 4", title:"Kaikeyi's Wish — Ram's Exile", emoji:"😢", color:"linear-gradient(135deg,#667EEA,#764BA2)",
+    story:`<span class="story-emoji">😢🌲</span><p>King Dasharatha wanted to crown Ram king. But the maid <strong>Manthara</strong> filled Queen Kaikeyi's mind with jealousy. Kaikeyi demanded her two old boons: (1) Make Bharat king, (2) <strong>Send Ram to the forest for 14 years!</strong></p><p>King Dasharatha was heartbroken. But Ram <strong>smiled and accepted calmly</strong> — a father's word is the highest duty! Sita said, "Where Ram goes, I go!" Lakshman too joined them.</p><p>King Dasharatha was so heartbroken he <strong>passed away</strong> calling "Ram! Ram!" with his last breath. 💔</p>` },
+  { num:"Chapter 5", title:"Life in the Forest", emoji:"🌳", color:"linear-gradient(135deg,#11998E,#38EF7D)",
+    story:`<span class="story-emoji">🌳🦋</span><p>Ram, Sita, and Lakshman journeyed into the <strong>Dandaka Forest</strong>. They made a lovely cottage in <strong>Panchavati</strong> near the Godavari river. Life was simple but happy! 🌺</p><p>One day, demoness <strong>Surpanakha</strong> (Ravana's sister) tried to harm Sita! Lakshman protected Sita by cutting off Surpanakha's nose and ears.</p><p>Furious Surpanakha told her brother Ravana about the beautiful Sita. Ravana became obsessed and made an <strong>evil plan</strong> to kidnap her... 😰</p>` },
+  { num:"Chapter 6", title:"Sita's Abduction by Ravana", emoji:"😈", color:"linear-gradient(135deg,#FC466B,#3F5EFB)",
+    story:`<span class="story-emoji">😈🦌</span><p>Ravana sent demon <strong>Maricha</strong> as a golden deer! Sita was enchanted and asked Ram to catch it. Ram followed the deer deep into the forest. Maricha imitated Ram's voice crying for help — Sita sent Lakshman too!</p><p>Before leaving, Lakshman drew the magical <strong>Lakshman Rekha</strong> — "Never cross this line!" But kind Sita crossed to give food to a disguised Ravana. He revealed his true form — the <strong>ten-headed demon king!</strong></p><p>Brave bird <strong>Jatayu</strong> fought Ravana to save Sita but was wounded. Ravana flew away to Lanka with Sita. She dropped her jewels from above to leave a trail for Ram... 💍💔</p>` },
+  { num:"Chapter 7", title:"Meeting Hanuman ji!", emoji:"🙏", color:"linear-gradient(135deg,#F7971E,#FFD200)",
+    story:`<span class="story-emoji">🙏🌟</span><p>Ram and Lakshman found the dying Jatayu, who told them Ravana took Sita south. They met monkey king <strong>Sugriva</strong> and his devoted minister — the mighty <strong>Hanuman ji!</strong> 🙏</p><p>Ram and Sugriva made a friendship pact — Ram would help Sugriva regain his kingdom, and Sugriva's army would find Sita! Ram defeated the evil <strong>Vali</strong> and Sugriva became king again.</p><p>Hanuman, son of the Wind God, could fly, change size, and move mountains! He became <strong>Ram's most devoted follower</strong> — the greatest example of bhakti (devotion)! 🙏✨</p>` },
+  { num:"Chapter 8", title:"Hanuman's Leap to Lanka", emoji:"🌊", color:"linear-gradient(135deg,#4776E6,#8E54E9)",
+    story:`<span class="story-emoji">🌊🦸</span><p>The monkey army searched everywhere! Old vulture <strong>Sampati</strong> told them Sita was in Lanka across the vast ocean. Everyone was worried!</p><p>Hanuman remembered his powers! He <strong>grew to giant size</strong> and leaped across the ocean in ONE MIGHTY JUMP! He found <strong>Sita sitting sadly under an Ashoka tree</strong> in Lanka, missing Ram terribly.</p><p>Hanuman showed Ram's ring as proof. Sita gave him her <strong>chudamani (hair jewel)</strong>. Then Hanuman caused chaos — destroyed Ravana's garden, got captured, and used his burning tail to <strong>set Lanka on FIRE!</strong> 🔥 Then flew back to Ram with the happy news! 🎊</p>` },
+  { num:"Chapter 9", title:"Building the Ram Setu Bridge", emoji:"🌉", color:"linear-gradient(135deg,#0F2027,#203A43,#2C5364)",
+    story:`<span class="story-emoji">🌉⚔️</span><p>The army reached the ocean. How to cross?! Ram prayed to <strong>Samudra Dev (Ocean God)</strong> for three days. The Ocean God appeared and suggested a solution!</p><p>Monkey brothers <strong>Nala and Nila</strong> had a blessing — anything they touched floated on water! The army wrote "<strong>Ram</strong>" on each stone and threw them — they floated! 🪨</p><p>In just <strong>5 days</strong>, millions of monkeys, bears, and even tiny squirrels built an incredible floating bridge — the famous <strong>Ram Setu</strong>! Ram lovingly stroked the squirrel's back — that's why squirrels have stripes today! 🐿️ The army crossed into Lanka, ready for battle! ⚔️</p>` },
+  { num:"Chapter 10", title:"The Great Battle of Lanka", emoji:"⚔️", color:"linear-gradient(135deg,#C94B4B,#4B134F)",
+    story:`<span class="story-emoji">⚔️🔥</span><p>The great <strong>Lanka Yuddha</strong> (War of Lanka) began! Ram gave Ravana many chances to return Sita peacefully, but the proud demon king refused.</p><p>Lakshman was badly hurt! He could only be saved by the <strong>Sanjeevani herb</strong> from the Himalayas. Hanuman couldn't find it, so he <strong>carried the entire mountain back!</strong> 🏔️ Lakshman was saved!</p><p>Finally, Ram faced Ravana himself! He used the divine <strong>Brahmastra arrow</strong> aimed at Ravana's navel. <strong>Ravana fell!</strong> Evil was defeated! 🌟 The sky rained flowers, gods rejoiced! 🎉🌸</p>` },
+  { num:"Chapter 11", title:"Ram and Sita Reunite!", emoji:"💑", color:"linear-gradient(135deg,#FF758C,#FF7EB3)",
+    story:`<span class="story-emoji">💑🌸</span><p>After victory, Ram sent Hanuman to bring Sita from the Ashoka Vatika. Their reunion was filled with tears of joy! 🌺</p><p>Ram, Sita, Lakshman, and all friends flew back to Ayodhya in the magical <strong>Pushpak Vimana</strong> (flying chariot). Hanuman flew ahead with the joyful news!</p><p>All of Ayodhya lit thousands of <strong>diyas (oil lamps)</strong> to welcome their beloved Ram — this is why we celebrate <strong>Diwali!</strong> 🪔🎆 Ram was crowned king in a grand ceremony. Under his rule, there was no poverty, no injustice, and everyone was happy. This era is called <strong>"Ram Rajya"!</strong> 👑 <strong>Jai Shree Ram! 🙏</strong></p>` }
+];
+
+const characters = [
+  { name:"Lord Ram", role:"The Hero — 7th Avatar of Vishnu", emoji:"🏹", color:"#E8F4FF", desc:"Ram is brave, kind, truthful, and always fair. He never tells a lie and always keeps his promises. He is the ideal son, husband, brother, and king! He is the 7th avatar of Lord Vishnu." },
+  { name:"Sita Mata", role:"Ram's Wife — Goddess of Purity", emoji:"🌸", color:"#FFF0F5", desc:"Sita is the daughter of Mother Earth — found in a furrow while King Janaka was plowing! She is pure, brave, and full of love. Even in the forest and in Lanka, she never lost her faith in Ram!" },
+  { name:"Lakshman", role:"Ram's Loyal Brother", emoji:"⚔️", color:"#F0FFF4", desc:"Lakshman loves Ram so much that he chose the forest over the palace! He is brave, protective, and always stands by Ram's side. He drew the famous 'Lakshman Rekha' to protect Sita!" },
+  { name:"Hanuman ji", role:"Ram's Greatest Devotee", emoji:"🙏", color:"#FFFBF0", desc:"Hanuman ji is the son of the Wind God — incredibly powerful! He can fly, change size, and move mountains! But he uses all his powers only to serve Ram. He is the greatest example of devotion (bhakti)!" },
+  { name:"Ravana", role:"The Villain — Demon King of Lanka", emoji:"👹", color:"#FFF0F0", desc:"Ravana had 10 heads and was very learned and powerful — even a great devotee of Lord Shiva! But his pride led him to kidnap Sita, which was his downfall. His story teaches us: evil always loses!" },
+  { name:"Bharata", role:"Ram's Loving Brother", emoji:"👑", color:"#F5F0FF", desc:"Bharata loved Ram so deeply that when Ram was exiled, he refused to be king. He kept Ram's sandals on the throne and ruled as Ram's representative for 14 years, living simply like a sage!" },
+  { name:"King Dasharatha", role:"Ram's Father — King of Ayodhya", emoji:"🤴", color:"#FFF8E7", desc:"Dasharatha was a great and just king who loved his sons deeply. He was heartbroken when he had to send Ram to the forest and died of grief. His story teaches us about keeping our word." },
+  { name:"Jatayu", role:"The Brave Eagle King", emoji:"🦅", color:"#F0F8FF", desc:"Jatayu was an old vulture king and friend of King Dasharatha. When Ravana kidnapped Sita, Jatayu bravely fought Ravana even though he was old and weak! He gave his life trying to save Sita. 🦅❤️" },
+  { name:"Vibhishana", role:"Ravana's Good Brother", emoji:"🕊️", color:"#F0FFF8", desc:"Unlike Ravana, Vibhishana chose good over evil. He advised Ravana to return Sita peacefully, but was ignored. He joined Ram's side and was later crowned king of Lanka!" },
+  { name:"Sugriva", role:"King of the Vanara Army", emoji:"👑", color:"#FFF9F0", desc:"Sugriva was the monkey king who became Ram's ally. His huge army of monkeys and bears helped search for Sita and fight Ravana. He was a brave and loyal friend!" },
+  { name:"Kaikeyi", role:"The Queen Who Asked for Exile", emoji:"👒", color:"#FFF0F8", desc:"Kaikeyi was once a brave queen who saved King Dasharatha in battle. But manipulated by her maid Manthara, she asked for Ram's exile. Her story teaches us about how bad advice can lead to wrong choices." },
+  { name:"Urmila", role:"Lakshman's Devoted Wife", emoji:"🌺", color:"#FFF5FF", desc:"Urmila is Sita's sister and Lakshman's wife. When Lakshman went to the forest with Ram, she stayed behind alone in the palace for 14 years. Her sacrifice and patience show great strength!" }
+];
+
+const mandirData = [
+  { year:"Treta Yuga", icon:"🌟", title:"Lord Ram Born in Ayodhya", desc:"Lord Ram, the 7th avatar of Vishnu, was born here. The site of his birth (Ram Janmabhoomi) has been sacred for millions of years." },
+  { year:"1528 AD", icon:"🕌", title:"Babri Structure Built", desc:"A mosque structure was built at the disputed site. This began centuries of conflict over the holy land believed to be Ram's birthplace." },
+  { year:"1949 AD", icon:"🛕", title:"Ram Lalla Idols Appear", desc:"Idols of Ram Lalla (baby Ram) miraculously appeared inside the disputed structure. Thousands came to worship and legal battles began." },
+  { year:"November 2019", icon:"⚖️", title:"Supreme Court Verdict", desc:"The Supreme Court of India gave a unanimous verdict — the entire 2.77-acre disputed land was given to the Ram Janmabhoomi Trust for building a temple!" },
+  { year:"August 5, 2020", icon:"🪴", title:"Bhumi Puja — Construction Begins!", desc:"Prime Minister Narendra Modi performed the historic Bhumi Puja (ground-breaking ceremony). The construction of the grand temple began!" },
+  { year:"January 22, 2024", icon:"🎊", title:"Pran Pratishtha — Temple Inaugurated!", desc:"PM Modi performed the sacred Pran Pratishtha (consecration) ceremony. The Ram Lalla idol was installed. A historic, joyful day for India! 🎉🪔" }
+];
+
+const facts = [
+  { icon:"📖", title:"How Old is Ramayana?", text:"The Ramayana was written by the great sage Valmiki thousands of years ago! It has about 24,000 verses — like one massive poem. It is one of the world's oldest and most beloved stories!" },
+  { icon:"🌍", title:"Ramayana Across the World!", text:"Ramayana is not just in India — versions of it exist in Thailand (Ramakien), Indonesia, Myanmar, Cambodia, and over 15 countries! Lord Ram's story touched the whole world!" },
+  { icon:"🪔", title:"Why We Celebrate Diwali!", text:"Diwali (Festival of Lights) is celebrated because the people of Ayodhya lit oil lamps to welcome Ram, Sita, and Lakshman back after 14 years of exile! Light represents victory of good over evil." },
+  { icon:"🌊", title:"Ram Setu is Real!", text:"Scientists found a chain of limestone shoals between India and Sri Lanka called 'Adam's Bridge' or 'Ram Setu'. Many believe this is the actual bridge that Ram's monkey army built!" },
+  { icon:"🙏", title:"Hanuman ji's Amazing Childhood!", text:"As a child, Hanuman once tried to swallow the SUN thinking it was a fruit! The gods had to stop him. He is said to be immortal and is believed to still be on Earth, protecting Ram's devotees!" },
+  { icon:"🎵", title:"Ram's Name is Magic!", text:"Mahatma Gandhi's last words were 'Hey Ram!' The name Ram is so powerful that chanting 'Ram Ram' is said to bring peace and happiness to the heart." },
+  { icon:"💎", title:"Sita was Found in the Earth!", text:"Sita's name means 'furrow' (line made while plowing). King Janaka found baby Sita in a golden box while plowing his field! She is considered a daughter of Mother Earth herself." },
+  { icon:"🦅", title:"World's Largest Bird Sculpture!", text:"The brave eagle Jatayu who fought Ravana is honored in Kerala with a giant Jatayu statue — one of the world's largest bird sculptures! It is 200 feet long and 150 feet wide!" },
+  { icon:"👑", title:"Ram Rajya — The Perfect Kingdom!", text:"During Ram's rule, there was no crime, no poverty, no disease, and no injustice in Ayodhya. This is called 'Ram Rajya' — the ideal kingdom. Even today it means a perfect, fair society!" },
+  { icon:"🛕", title:"500 Years of Faith!", text:"For over 500 years, Hindus prayed for a Ram Mandir at Ram's birthplace in Ayodhya. Finally on January 22, 2024, the temple was inaugurated — a moment of great joy after centuries of waiting!" },
+  { icon:"🌺", title:"The Sacred Tulsi Plant!", text:"The Tulsi (Holy Basil) plant is considered very sacred to Lord Ram. Legends say Tulsi was a devotee of Vishnu/Ram and was blessed to become the most sacred plant. Almost every Hindu home has one!" },
+  { icon:"🐿️", title:"Why Squirrels Have Stripes!", text:"When squirrels helped build the Ram Setu bridge by carrying sand in their tiny fur, Lord Ram was so touched that he lovingly stroked the squirrel's back. That is why squirrels have three stripes today!" }
+];
+
+const allQuizQs = [
+  // --- BASIC ---
+  { level:"🟢 Basic", q:"Who is the father of Lord Ram?", emoji:"👑", opts:["King Janaka","King Dasharatha","King Sugriva","King Ravana"], ans:1, fact:"King Dasharatha was Ram's father and the king of Ayodhya!" },
+  { level:"🟢 Basic", q:"In which city was Lord Ram born?", emoji:"🏙️", opts:["Mathura","Dwarka","Ayodhya","Varanasi"], ans:2, fact:"Lord Ram was born in the beautiful city of Ayodhya on the banks of the Sarayu river!" },
+  { level:"🟢 Basic", q:"Who is Ram's most devoted follower?", emoji:"🙏", opts:["Sugriva","Vibhishana","Hanuman","Lakshman"], ans:2, fact:"Hanuman is the greatest devotee of Lord Ram — the symbol of bhakti and devotion!" },
+  { level:"🟢 Basic", q:"How many heads did Ravana have?", emoji:"👹", opts:["5","8","10","12"], ans:2, fact:"Ravana had 10 heads and 20 arms! He was the mighty demon king of Lanka!" },
+  { level:"🟢 Basic", q:"Why do we celebrate Diwali?", emoji:"🪔", opts:["Ram's birthday","Ram's return to Ayodhya after 14 years","Hanuman's birthday","Sita's birthday"], ans:1, fact:"Diwali is celebrated because Ayodhya lit thousands of oil lamps to welcome Ram, Sita, and Lakshman back!" },
+  { level:"🟢 Basic", q:"Who is Ram's wife?", emoji:"🌸", opts:["Radha","Sita","Rukmini","Parvati"], ans:1, fact:"Sita is Ram's beloved wife — she is the daughter of Mother Earth and King Janaka!" },
+  { level:"🟢 Basic", q:"Who is Ram's loyal brother who went to the forest with him?", emoji:"⚔️", opts:["Bharata","Shatrughna","Lakshman","Vibhishana"], ans:2, fact:"Lakshman loved Ram so much he chose the forest over the palace to stay by his side!" },
+  { level:"🟢 Basic", q:"Where did Ravana take Sita?", emoji:"🌊", opts:["Lanka","Mathura","Kashi","Mithila"], ans:0, fact:"Ravana kidnapped Sita and flew her to his kingdom Lanka across the ocean!" },
+  { level:"🟢 Basic", q:"Hanuman ji belongs to which divine community of warriors?", emoji:"🙏", opts:["Devtas","Nagas","Vanaras","Rakshasas"], ans:2, fact:"Hanuman ji is a Vanara — a divine warrior community. He is the mighty son of Wind God Vayu and a great Lord!" },
+  { level:"🟢 Basic", q:"Who wrote the Ramayana?", emoji:"📖", opts:["Sage Valmiki","Sage Vyasa","Sage Vishwamitra","Sage Vasishtha"], ans:0, fact:"The great sage Valmiki wrote the Ramayana — one of the world's oldest and greatest stories!" },
+
+  // --- MEDIUM ---
+  { level:"🟡 Medium", q:"How many years was Ram in exile in the forest?", emoji:"🌳", opts:["10 years","12 years","14 years","20 years"], ans:2, fact:"Ram, Sita, and Lakshman spent exactly 14 years in the forest!" },
+  { level:"🟡 Medium", q:"What did Sita give Hanuman to bring back to Ram?", emoji:"💍", opts:["A flower","Her chudamani (hair jewel)","A letter","Her ring"], ans:1, fact:"Sita gave Hanuman her chudamani as proof that Hanuman had truly found her in Lanka!" },
+  { level:"🟡 Medium", q:"Who drew the Lakshman Rekha?", emoji:"📏", opts:["Ram","Hanuman","Sita","Lakshman"], ans:3, fact:"Lakshman drew a magical protective line before going to help Ram. Sita was told never to cross it!" },
+  { level:"🟡 Medium", q:"Who helped Ram build the bridge to Lanka?", emoji:"🌊", opts:["Bears only","Eagles","Vanara Sena","Only Hanuman"], ans:2, fact:"The entire Vanara Sena (monkey and bear army) helped build the Ram Setu! Even little squirrels helped!" },
+  { level:"🟡 Medium", q:"What is the name of Ravana's good brother who joined Ram?", emoji:"🕊️", opts:["Kumbhakarna","Meghnad","Vibhishana","Maricha"], ans:2, fact:"Vibhishana chose dharma over his demon family and joined Ram's side. Ram later made him the King of Lanka!" },
+  { level:"🟡 Medium", q:"What is the name of Hanuman's father?", emoji:"💨", opts:["Indra (Rain God)","Surya (Sun God)","Vayu (Wind God)","Agni (Fire God)"], ans:2, fact:"Hanuman is the son of Vayu Dev, the Wind God! That's why he can fly so fast!" },
+  { level:"🟡 Medium", q:"Which queen asked for Ram's exile?", emoji:"😢", opts:["Kaushalya","Sumitra","Kaikeyi","Mandodari"], ans:2, fact:"Queen Kaikeyi, manipulated by her maid Manthara, demanded Ram's exile as her boon from King Dasharatha!" },
+  { level:"🟡 Medium", q:"What herb did Hanuman fetch to save Lakshman?", emoji:"🌿", opts:["Tulsi","Sanjeevani","Ashwagandha","Neem"], ans:1, fact:"When Lakshman was hurt in battle, Hanuman carried the entire Sanjeevani mountain to save him!" },
+  { level:"🟡 Medium", q:"In which kingdom was Sita born?", emoji:"👸", opts:["Ayodhya","Lanka","Mithila","Kishkindha"], ans:2, fact:"Sita was found by King Janaka of Mithila while he was plowing his field — she is a daughter of Mother Earth!" },
+  { level:"🟡 Medium", q:"What is the flying chariot called in Ramayana?", emoji:"✈️", opts:["Pushpak Vimana","Garuda Rath","Surya Vahan","Indra Rath"], ans:0, fact:"The Pushpak Vimana was Ravana's magical flying chariot. Ram, Sita and Lakshman flew back to Ayodhya in it!" },
+
+  // --- HARD ---
+  { level:"🔴 Hard", q:"When was the Ram Mandir in Ayodhya inaugurated?", emoji:"🛕", opts:["January 22, 2024","August 5, 2020","November 9, 2019","December 6, 1992"], ans:0, fact:"The Pran Pratishtha of Ram Mandir was performed by PM Modi on January 22, 2024!" },
+  { level:"🔴 Hard", q:"What disguise did Ravana use to kidnap Sita?", emoji:"🦌", opts:["An old sage","A golden deer","A crow","A fire demon"], ans:1, fact:"Ravana sent demon Maricha disguised as a golden deer to lure Ram away from Sita!" },
+  { level:"🔴 Hard", q:"Who was the brave eagle king that fought Ravana to save Sita?", emoji:"🦅", opts:["Sampati","Garuda","Jatayu","Shyena"], ans:2, fact:"Old eagle king Jatayu bravely fought Ravana even though he was weak and old. He gave his life trying to save Sita!" },
+  { level:"🔴 Hard", q:"What is Ram's era of perfect rule called?", emoji:"👑", opts:["Ram Rajya","Satya Yuga","Swarna Kal","Dharma Raj"], ans:0, fact:"Ram Rajya means Ram's kingdom — a perfect era with no crime, no poverty and complete justice for all!" },
+  { level:"🔴 Hard", q:"Which two monkey brothers helped build Ram Setu because stones floated when they touched them?", emoji:"🪨", opts:["Vali and Sugriva","Nala and Nila","Angada and Hanuman","Jambavan and Nila"], ans:1, fact:"Nala and Nila had a divine blessing that anything they touched would float on water — so they led the bridge building!" },
+  { level:"🔴 Hard", q:"What did Bharata keep on the throne during Ram's 14-year exile?", emoji:"👡", opts:["Ram's crown","Ram's bow","Ram's sandals","A statue of Ram"], ans:2, fact:"Bharata placed Ram's sandals on the throne and ruled as Ram's representative — refusing to be king himself!" },
+  { level:"🔴 Hard", q:"Which divine arrow did Ram use to finally defeat Ravana?", emoji:"🏹", opts:["Agneyastra","Varunastra","Brahmastra","Narayanastra"], ans:2, fact:"Ram used the powerful Brahmastra arrow — aimed at Ravana's navel — to finally defeat the demon king!" },
+  { level:"🔴 Hard", q:"How many verses (shlokas) does the original Valmiki Ramayana have?", emoji:"📜", opts:["10,000","24,000","50,000","1,00,000"], ans:1, fact:"The Valmiki Ramayana has about 24,000 verses — making it one of the longest and oldest poems in the world!" },
+  { level:"🔴 Hard", q:"What is the name of the forest where Ram, Sita and Lakshman built their cottage?", emoji:"🌲", opts:["Dandaka Forest","Panchavati","Naimisha Forest","Chitrakoot"], ans:1, fact:"Ram, Sita and Lakshman made their lovely cottage in Panchavati near the Godavari river in the Dandaka Forest!" },
+  { level:"🔴 Hard", q:"Which country calls their version of Ramayana 'Ramakien'?", emoji:"🌍", opts:["Indonesia","Cambodia","Thailand","Myanmar"], ans:2, fact:"Thailand's version of Ramayana is called Ramakien — it shows how Ram's story spread across the whole world!" }
+];
+
+// Shuffle helper
+function shuffleArray(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+// Pick 4 basic + 3 medium + 3 hard = 10 questions per round
+function pickQuestions() {
+  const basic  = shuffleArray(allQuizQs.filter(q => q.level.includes("Basic"))).slice(0,4);
+  const medium = shuffleArray(allQuizQs.filter(q => q.level.includes("Medium"))).slice(0,3);
+  const hard   = shuffleArray(allQuizQs.filter(q => q.level.includes("Hard"))).slice(0,3);
+  return [...basic, ...medium, ...hard];
+}
+
+let quizQs = pickQuestions();
+
+const linksData = [
+  { icon:"🔍", title:"Search About Ramayana", desc:"Search Google for Ramayana stories, characters, and more!", url:"https://www.google.com/search?q=Ramayana+story+for+kids", label:"Search on Google" },
+  { icon:"📺", title:"Watch Ramayana on YouTube", desc:"Watch beautiful animated Ramayana stories for kids on YouTube!", url:"https://www.youtube.com/results?search_query=Ramayana+for+kids+animated", label:"Watch on YouTube" },
+  { icon:"📚", title:"Wikipedia — Ramayana", desc:"Read the detailed story and history of Ramayana on Wikipedia.", url:"https://en.wikipedia.org/wiki/Ramayana", label:"Read on Wikipedia" },
+  { icon:"🛕", title:"Ram Mandir Official Site", desc:"Visit the official website of Shree Ram Janmabhoomi Teerth Kshetra Trust.", url:"https://www.srjbtkshetra.org/", label:"Visit Official Site" },
+  { icon:"🙏", title:"Learn About Hanuman ji", desc:"Search and learn more about the mighty Hanuman ji and his amazing adventures!", url:"https://www.google.com/search?q=Hanuman+story+for+children", label:"Learn About Hanuman ji" },
+  { icon:"🌍", title:"Ramayana Around the World", desc:"See how Ramayana influenced countries like Thailand, Indonesia, and Cambodia!", url:"https://www.google.com/search?q=Ramayana+in+Southeast+Asia+kids", label:"Explore Global Ramayana" },
+  { icon:"🖼️", title:"Ram Mandir Photos", desc:"See beautiful pictures of the magnificent Ram Mandir in Ayodhya!", url:"https://www.google.com/search?q=Ram+Mandir+Ayodhya+2024+photos&tbm=isch", label:"View Photos" },
+  { icon:"🎮", title:"Ramayana Quiz & Games", desc:"Play Ramayana-themed quizzes and games online!", url:"https://www.google.com/search?q=Ramayana+quiz+for+kids+online", label:"Play Quizzes" }
+];
+
+// BUILD CHAPTERS
+const cg = document.getElementById('chaptersGrid');
+chapters.forEach((ch,i) => {
+  const card = document.createElement('div');
+  card.className = 'chapter-card';
+  card.innerHTML = `<div class="chapter-banner" style="background:${ch.color}">${ch.emoji}</div>
+    <div class="chapter-body"><div class="chapter-num">${ch.num}</div><div class="chapter-title">${ch.title}</div><div class="chapter-desc">Click to read the full story! 👆</div></div>`;
+  card.addEventListener('click', () => openModal('', i, 'chapter'));
+  cg.appendChild(card);
+});
+
+// BUILD CHARACTERS
+const chg = document.getElementById('charsGrid');
+characters.forEach((c,i) => {
+  chg.innerHTML += `<div class="char-card" onclick="openModal('',${i},'char')" style="background:${c.color}">
+    <div class="char-emoji">${c.emoji}</div><div class="char-name">${c.name}</div>
+    <div class="char-role">${c.role}</div><div class="char-desc">${c.desc}</div>
+  </div>`;
+});
+
+// BUILD TIMELINE
+const tl = document.getElementById('mandirTimeline');
+mandirData.forEach(item => {
+  tl.innerHTML += `<div class="tl-item">
+    <div class="tl-content"><div class="tl-year">${item.year}</div><div class="tl-title">${item.title}</div><div class="tl-desc">${item.desc}</div></div>
+    <div class="tl-dot">${item.icon}</div>
+  </div>`;
+});
+
+// BUILD FACTS
+const fg = document.getElementById('factsGrid');
+facts.forEach(f => {
+  fg.innerHTML += `<div class="fact-card"><div class="fact-icon">${f.icon}</div><div class="fact-title">${f.title}</div><div class="fact-text">${f.text}</div></div>`;
+});
+
+// BUILD LINKS
+const lg = document.getElementById('linksGrid');
+linksData.forEach(l => {
+  lg.innerHTML += `<div class="link-card"><div class="link-icon">${l.icon}</div><div class="link-title">${l.title}</div><div class="link-desc">${l.desc}</div><a href="${l.url}" target="_blank" rel="noopener noreferrer" class="link-btn">🔗 ${l.label}</a></div>`;
+});
+
+// MODAL
+function openModal(title, i, type) {
+  let h='', b='';
+  if(type==='chapter'){ const ch=chapters[i]; h=`${ch.emoji} ${ch.title}`; b=ch.story+`<button class="modal-close" onclick="closeModal()">✅ Close Story</button>`; }
+  else if(type==='char'){ const c=characters[i]; h=`${c.emoji} ${c.name}`; b=`<div style="text-align:center;font-size:70px;margin-bottom:16px;display:flex;align-items:center;justify-content:center;">${c.emoji}</div><div style="text-align:center;font-family:'Yatra One',cursive;font-size:18px;color:var(--saffron);margin-bottom:10px">${c.role}</div><p style="font-size:15px;line-height:1.8">${c.desc}</p><button class="modal-close" onclick="closeModal()">✅ Close</button>`; }
+  document.getElementById('modalTitle').textContent=h;
+  document.getElementById('modalBody').innerHTML=b;
+  document.getElementById('modal').classList.add('open');
+}
+function closeModal(){ document.getElementById('modal').classList.remove('open'); }
+document.getElementById('modal').addEventListener('click',e=>{ if(e.target===document.getElementById('modal')) closeModal(); });
+
+// QUIZ
+let qi=0,score=0,answered=false;
+function renderQuiz(){
+  if(qi>=quizQs.length){ showScore(); return; }
+  const q=quizQs[qi];
+  document.getElementById('quizScoreBox').style.display='none';
+  document.getElementById('quizContent').innerHTML=`
+    <div class="quiz-progress">Question ${qi+1} of ${quizQs.length} &nbsp;|&nbsp; Score: ${score} ⭐ &nbsp;|&nbsp; ${q.level}</div>
+    <div class="quiz-progress-bar"><div class="quiz-progress-fill" style="width:${(qi/quizQs.length)*100}%"></div></div>
+    <span class="quiz-emoji">${q.emoji}</span>
+    <div class="quiz-question">${q.q}</div>
+    <div class="quiz-options">${q.opts.map((o,i)=>`<button class="quiz-opt" onclick="pick(${i})">${o}</button>`).join('')}</div>
+    <div class="quiz-feedback" id="qfb"></div>
+    <button class="quiz-next" id="qnext" onclick="nextQ()">Next Question ➡️</button>`;
+  answered=false;
+}
+function pick(i){
+  if(answered) return; answered=true;
+  const q=quizQs[qi];
+  const opts=document.querySelectorAll('.quiz-opt');
+  opts.forEach(o=>o.style.pointerEvents='none');
+  opts[q.ans].classList.add('correct');
+  const fb=document.getElementById('qfb'), nx=document.getElementById('qnext');
+  if(i===q.ans){ score++; fb.className='quiz-feedback correct-fb show'; fb.innerHTML=`🎉 Correct! ${q.fact}`; }
+  else{ opts[i].classList.add('wrong'); fb.className='quiz-feedback wrong-fb show'; fb.innerHTML=`😔 The answer is "${q.opts[q.ans]}". ${q.fact}`; }
+  nx.classList.add('show');
+  if(qi===quizQs.length-1) nx.textContent='🏆 See My Score!';
+}
+function nextQ(){ qi++; renderQuiz(); }
+function showScore(){
+  document.getElementById('quizContent').innerHTML='';
+  const box=document.getElementById('quizScoreBox'); box.style.display='block';
+  const msg=score>=9?"🌟 Incredible! You're a Ramayana Expert! Jai Shree Ram! 🙏":score>=7?"🎊 Excellent! Lord Ram is proud of you!":score>=5?"👍 Good job! Read more chapters to improve!":"😊 Nice try! Read the stories again and you'll do better!";
+  box.innerHTML=`<span style="font-size:60px">🏆</span><h2>Your Score</h2><div class="quiz-score-big">${score}/${quizQs.length}</div><div class="quiz-msg">${msg}</div><button class="quiz-restart" onclick="restartQuiz()">🔄 Play Again!</button>`;
+}
+function restartQuiz(){ quizQs = pickQuestions(); qi=0; score=0; renderQuiz(); }
+renderQuiz();
+
+// NAVIGATION
+function showPage(id,btn){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.querySelectorAll('.nav-links button').forEach(b=>b.classList.remove('active'));
+  if(btn) btn.classList.add('active');
+  window.scrollTo(0,0);
+}
+function navTo(id,idx){
+  const btns=document.querySelectorAll('.nav-links button');
+  showPage(id, btns[idx]);
+}
+
+// STARS
+(function(){
+  const c=document.getElementById('stars');
+  for(let i=0;i<60;i++){
+    const s=document.createElement('div'); s.className='star';
+    const sz=Math.random()*3+1;
+    s.style.cssText=`width:${sz}px;height:${sz}px;top:${Math.random()*50}%;left:${Math.random()*100}%;animation-delay:${Math.random()*3}s;animation-duration:${1.5+Math.random()*2}s`;
+    c.appendChild(s);
+  }
+})();
+</script>
+</body>
+</html>
